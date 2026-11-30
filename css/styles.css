@@ -384,3 +384,19 @@ a { color: inherit; }
 body { padding-bottom: 44px; }
 .logo-text.plain { color: #0F241A; font-size: 18px; }
 .ticket .t-top .logo-mark.txt { color: #006A4E; font-size: 24px; }
+
+/* Bangladesh flag as the logo */
+.logo-mark.flag { width: auto; height: auto; border-radius: 6px; background: transparent; padding: 0; box-shadow: 0 0 0 2px rgba(255, 255, 255, .85), 0 2px 8px rgba(0, 0, 0, .25); overflow: hidden; }
+.logo-mark.flag::after { display: none; }
+.logo-mark.flag img { width: 50px; height: 30px; display: block; }
+.ticket .t-top img.flag { width: 56px; height: 34px; border-radius: 4px; padding: 0; background: none; box-shadow: 0 0 0 2px rgba(255, 255, 255, .85); }
+@media (max-width: 560px) { .logo-mark.flag img { width: 42px; height: 25px; } }
+
+/* very small phones: keep logo and buttons on one line */
+@media (max-width: 380px) {
+  .logo { min-width: 0; flex: 1 1 auto; }
+  .logo > span:last-child { min-width: 0; }
+  .logo b { font-size: 15px; overflow: hidden; text-overflow: ellipsis; }
+  .lang-btn { padding: 4px 10px; font-size: 13px; }
+  .nav { gap: 8px; }
+}
