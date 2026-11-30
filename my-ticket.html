@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>আমার টিকিট · জাতীয় চিড়িয়াখানা</title>
+<meta name="theme-color" content="#00382A">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="subpage" data-title-bn="আমার টিকিট · জাতীয় চিড়িয়াখানা" data-title-en="My tickets · National Zoo">
+
+<header class="site-header solid" id="top">
+  <div class="wrap nav">
+    <a class="logo" href="index.html">
+      <span class="logo-mark txt" aria-hidden="true">চি</span>
+      <span><b data-en="National Zoo">জাতীয় চিড়িয়াখানা</b><small data-en="Online tickets · proposed design">অনলাইন টিকিট · প্রস্তাবিত ডিজাইন</small></span>
+    </a>
+    <ul class="menu" id="menu" hidden>
+      <li><a href="index.html#how" data-en="Tickets">টিকিট</a></li>
+      <li><a href="index.html#animals" data-en="Animals">প্রাণী</a></li>
+      <li><a href="index.html#visit" data-en="Visitor information">ভ্রমণ তথ্য</a></li>
+      <li><a href="index.html#faq" data-en="FAQ">প্রশ্নোত্তর</a></li>
+      <li><a href="my-ticket.html" data-en="My ticket">আমার টিকিট</a></li>
+    </ul>
+    <div class="nav-tools">
+      <button class="lang-btn" id="lang" type="button" aria-label="Switch to English">English</button>
+      <a class="btn btn-red" href="index.html#book" data-en="Buy tickets">টিকিট কাটুন</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-controls="menu" aria-expanded="false" aria-label="মেনু">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="proposal-bar" role="note"><b data-en="Proposed design">প্রস্তাবিত ডিজাইন</b> · Icebreakers Limited · <span data-en="This is not the official ticket site. No money is taken.">এটি আসল টিকিট সাইট নয়, কোনো টাকা কাটা হয় না।</span></div>
+
+<main>
+  <section class="page-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="অবস্থান"><a href="index.html" data-en="Home">হোম</a><span aria-hidden="true">/</span><span data-en="My tickets">আমার টিকিট</span></nav>
+      <h1 id="pageTitle" data-en="My tickets">আমার টিকিট</h1>
+      <p class="lead-sm" id="pageLead" data-en="Log in with your mobile number to see your tickets and payments.">মোবাইল নম্বর দিয়ে লগইন করে আপনার টিকিট ও পেমেন্টের তথ্য দেখুন।</p>
+    </div>
+    <img class="edge" src="images/illustrations/jungle-edge.svg" alt="" aria-hidden="true">
+  </section>
+
+  <section class="page-body">
+    <!-- login -->
+    <div class="wrap" id="loginView">
+      <div class="login-wrap">
+        <div class="panel login">
+          <img class="login-illus" src="images/illustrations/step-qr.svg" alt="" aria-hidden="true">
+          <form id="phoneForm" novalidate>
+            <h2 data-en="Log in">লগইন করুন</h2>
+            <p class="desc" data-en="Use the mobile number you gave when buying the ticket. We send a 6-digit code by SMS.">টিকিট কেনার সময় যে মোবাইল নম্বর দিয়েছিলেন, সেটি দিন। এসএমএসে ৬ সংখ্যার একটি কোড পাঠানো হবে।</p>
+            <div class="field">
+              <label for="loginPhone" data-en="Mobile number">মোবাইল নম্বর</label>
+              <input class="input" id="loginPhone" inputmode="numeric" autocomplete="tel" maxlength="11" placeholder="01XXXXXXXXX" aria-describedby="loginErr">
+              <p class="err" id="loginErr" role="alert"></p>
+            </div>
+            <button type="submit" class="btn btn-red" style="width:100%;margin-top:6px" data-en="Send code">কোড পাঠান</button>
+          </form>
+          <form id="otpForm" novalidate hidden>
+            <h2 data-en="Enter the code">কোডটি লিখুন</h2>
+            <p class="desc" id="otpDesc"></p>
+            <div class="demo-otp" id="demoOtp"></div>
+            <div class="field">
+              <label for="otp" data-en="6-digit code">৬ সংখ্যার কোড</label>
+              <input class="input otp" id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" aria-describedby="otpErr">
+              <p class="err" id="otpErr" role="alert"></p>
+            </div>
+            <button type="submit" class="btn btn-red" style="width:100%;margin-top:6px" data-en="Verify and log in">যাচাই করে লগইন করুন</button>
+            <div class="otp-links"><button type="button" class="linkish" id="changePhone" data-en="Change number">নম্বর পরিবর্তন</button><button type="button" class="linkish" id="resend"></button></div>
+          </form>
+        </div>
+        <div class="note-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><span data-en="No password needed. Your account is your mobile number.">কোনো পাসওয়ার্ড লাগবে না। আপনার মোবাইল নম্বরই আপনার অ্যাকাউন্ট।</span></div>
+      </div>
+    </div>
+
+    <!-- account -->
+    <div class="wrap" id="accountView" hidden>
+      <div class="acct-head panel">
+        <div class="acct-who"><span class="avatar" id="avatar" aria-hidden="true"></span><div><b id="whoName"></b><span id="whoPhone"></span></div></div>
+        <div class="acct-stats">
+          <div><b id="stUpcoming"></b><span data-en="Upcoming">আসন্ন টিকিট</span></div>
+          <div><b id="stVisits"></b><span data-en="Visits">মোট ভ্রমণ</span></div>
+          <div><b id="stSpent"></b><span data-en="Total paid">মোট পরিশোধ</span></div>
+        </div>
+        <div class="acct-actions"><a class="btn btn-red" href="index.html#book" data-en="Buy tickets">টিকিট কাটুন</a><button type="button" class="btn btn-line" id="logout" data-en="Log out">লগআউট</button></div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="অ্যাকাউন্ট">
+        <button type="button" role="tab" id="tab-upcoming" aria-controls="pane-upcoming" aria-selected="true" data-en="Upcoming tickets">আসন্ন টিকিট</button>
+        <button type="button" role="tab" id="tab-past" aria-controls="pane-past" aria-selected="false" data-en="Past tickets">আগের টিকিট</button>
+        <button type="button" role="tab" id="tab-payments" aria-controls="pane-payments" aria-selected="false" data-en="Payments">পেমেন্ট</button>
+        <button type="button" role="tab" id="tab-profile" aria-controls="pane-profile" aria-selected="false" data-en="My details">আমার তথ্য</button>
+      </div>
+      <div class="panel tab-pane" role="tabpanel" id="pane-upcoming" aria-labelledby="tab-upcoming"></div>
+      <div class="panel tab-pane" role="tabpanel" id="pane-past" aria-labelledby="tab-past" hidden></div>
+      <div class="panel tab-pane" role="tabpanel" id="pane-payments" aria-labelledby="tab-payments" hidden></div>
+      <div class="panel tab-pane" role="tabpanel" id="pane-profile" aria-labelledby="tab-profile" hidden></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <img class="foot-landscape" src="images/illustrations/footer-landscape.svg" alt="" aria-hidden="true">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="index.html" style="margin-bottom:14px"><span class="logo-mark txt" aria-hidden="true">চি</span><span><b data-en="National Zoo">জাতীয় চিড়িয়াখানা</b><small data-en="Online tickets · proposed design">অনলাইন টিকিট · প্রস্তাবিত ডিজাইন</small></span></a>
+        <p style="font-size:15px;max-width:36ch" data-en="Mirpur-1, Dhaka 1216, Bangladesh. Open every day from 9 am to 5 pm.">মিরপুর-১, ঢাকা ১২১৬, বাংলাদেশ। প্রতিদিন সকাল ৯টা থেকে বিকেল ৫টা পর্যন্ত খোলা।</p>
+      </div>
+      <div>
+        <h3 data-en="Visit">ভ্রমণ</h3>
+        <ul><li><a href="index.html#book" data-en="Buy tickets">টিকিট কাটুন</a></li><li><a href="index.html#animals" data-en="Animals">প্রাণী</a></li><li><a href="index.html#visit" data-en="Visitor information">ভ্রমণ তথ্য</a></li><li><a href="index.html#faq" data-en="FAQ">প্রশ্নোত্তর</a></li></ul>
+      </div>
+      <div>
+        <h3 data-en="Help">সহায়তা</h3>
+        <ul><li data-en="Help desk at the main gate">প্রধান ফটকে হেল্প ডেস্ক</li><li><a href="my-ticket.html" data-en="Find my ticket">আমার টিকিট খুঁজুন</a></li><li data-en="Accessible entry lane: A1">প্রতিবন্ধীবান্ধব প্রবেশ লেন: A1</li></ul>
+      </div>
+    </div>
+    <p class="foot-note" data-en="Proposed design by Icebreakers Limited. Prices, ticket figures and payments on these pages are samples for review; no money is taken.">প্রস্তাবিত ডিজাইন: Icebreakers Limited। এই পাতার মূল্য, টিকিটের সংখ্যা ও পেমেন্ট পর্যালোচনার জন্য নমুনা; কোনো টাকা কাটা হয় না।</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="js/common.js"></script>
+<script src="js/my-ticket.js"></script>
+</body>
+</html>

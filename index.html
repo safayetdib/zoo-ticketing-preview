@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>চিড়িয়াখানা টিকিট প্রিভিউ</title>
+
+<meta name="description" content="বাংলাদেশ জাতীয় চিড়িয়াখানা, মিরপুর, ঢাকা। অনলাইনে টিকিট কাটুন, প্রবেশপথে QR কোড দেখিয়ে লাইন ছাড়াই প্রবেশ করুন।">
+<meta name="theme-color" content="#00382A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-title-bn="চিড়িয়াখানা টিকিট প্রিভিউ" data-title-en="Zoo ticketing preview">
+
+<header class="site-header" id="top">
+  <div class="wrap nav">
+    <a class="logo" href="#top">
+      <span class="logo-mark txt" aria-hidden="true">চি</span>
+      <span><b data-en="National Zoo">জাতীয় চিড়িয়াখানা</b><small data-en="Online tickets · proposed design">অনলাইন টিকিট · প্রস্তাবিত ডিজাইন</small></span>
+    </a>
+    <ul class="menu" id="menu" hidden>
+      <li><a href="#how" data-en="Tickets">টিকিট</a></li>
+      <li><a href="#animals" data-en="Animals">প্রাণী</a></li>
+      <li><a href="#crowd" data-en="Eid and holidays">ঈদ ও ছুটির দিন</a></li>
+      <li><a href="#visit" data-en="Visitor information">ভ্রমণ তথ্য</a></li>
+      <li><a href="#faq" data-en="FAQ">প্রশ্নোত্তর</a></li>
+      <li><a href="my-ticket.html" data-en="My ticket">আমার টিকিট</a></li>
+    </ul>
+    <div class="nav-tools">
+      <button class="lang-btn" id="lang" type="button" aria-label="Switch to English">English</button>
+      <a class="btn btn-red" href="#book" data-en="Buy tickets">টিকিট কাটুন</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-controls="menu" aria-expanded="false" aria-label="মেনু">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="proposal-bar" role="note"><b data-en="Proposed design">প্রস্তাবিত ডিজাইন</b> · Icebreakers Limited · <span data-en="This is not the official ticket site. No money is taken.">এটি আসল টিকিট সাইট নয়, কোনো টাকা কাটা হয় না।</span></div>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="images/illustrations/hero-scene.svg" alt="" aria-hidden="true" fetchpriority="high">
+    </div>
+    <img class="hero-edge" src="images/illustrations/jungle-edge.svg" alt="" aria-hidden="true">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow" data-en="Bangladesh National Zoo · since 1974">বাংলাদেশ জাতীয় চিড়িয়াখানা · ১৯৭৪ সাল থেকে</p>
+        <h1><span data-en="Tickets online,">অনলাইনে টিকিট,</span> <em data-en="no queue">লাইন ছাড়াই</em> <span data-en="at the gate">প্রবেশ</span></h1>
+        <p class="lead" data-en="Buy your ticket online in a minute, show the QR code at the entrance and walk straight in. Pay with bKash, Nagad, Rocket or card.">মাত্র এক মিনিটে অনলাইনে টিকিট কাটুন, প্রবেশপথে QR কোড দেখিয়ে সরাসরি ভেতরে চলে যান। বিকাশ, নগদ, রকেট অথবা কার্ডে মূল্য পরিশোধ করা যায়।</p>
+        <div class="hero-cta">
+          <a class="btn btn-red" href="#book" data-en="Buy tickets">টিকিট কাটুন</a>
+          <a class="btn btn-ghost" href="#animals" data-en="See the animals">প্রাণীদের দেখুন</a>
+        </div>
+        <div class="hero-facts">
+          <div><b data-en="186 acres">১৮৬ একর</b><span data-en="of green grounds in Mirpur">মিরপুরের বিস্তীর্ণ সবুজ প্রাঙ্গণ</span></div>
+          <div><b data-en="QR entry">QR কোডে প্রবেশ</b><span data-en="no waiting at the ticket counter">কাউন্টারের লাইনে দাঁড়াতে হবে না</span></div>
+          <div><b data-en="Pay by mobile">মোবাইলে পরিশোধ</b><span data-en="bKash, Nagad, Rocket or card">বিকাশ, নগদ, রকেট বা কার্ড</span></div>
+        </div>
+      </div>
+
+      <form class="book-card" id="book" aria-labelledby="book-title" onsubmit="return false">
+        <h2 id="book-title" data-en="Buy a ticket">টিকিট কাটুন</h2>
+        <p class="sub" data-en="Choose the day of your visit and the number of visitors">ভ্রমণের দিন ও দর্শনার্থীর সংখ্যা নির্বাচন করুন</p>
+        <div class="cal">
+          <div class="cal-head"><b data-en="Date of visit">ভ্রমণের তারিখ</b><span id="calRange"></span></div>
+          <div class="cal-grid" id="calGrid" role="radiogroup" aria-label="ভ্রমণের তারিখ"></div>
+        </div>
+        <p class="left-now"><i aria-hidden="true"></i><span id="leftText"></span></p>
+        <div class="meter" aria-hidden="true"><span></span></div>
+        <p class="cal-note" data-en="Tickets can be booked for any day in the next 7 days.">আজ থেকে পরবর্তী ৭ দিনের যেকোনো দিনের টিকিট কাটা যায়।</p>
+        <div class="qty">
+          <div><b data-en="Adult">প্রাপ্তবয়স্ক</b><small id="pAdult"></small></div>
+          <div class="stepper"><button type="button" data-q="adult" data-d="-1" aria-label="কমান">−</button><output id="qAdult"></output><button type="button" data-q="adult" data-d="1" aria-label="বাড়ান">+</button></div>
+        </div>
+        <div class="qty">
+          <div><b data-en="Child (3 to 12 years)">শিশু (৩ থেকে ১২ বছর)</b><small id="pChild"></small></div>
+          <div class="stepper"><button type="button" data-q="child" data-d="-1" aria-label="কমান">−</button><output id="qChild"></output><button type="button" data-q="child" data-d="1" aria-label="বাড়ান">+</button></div>
+        </div>
+        <div class="total"><span data-en="Total">মোট মূল্য</span><strong id="total"></strong></div>
+        <a class="btn btn-red" id="bookBtn" href="#book" data-en="Continue">এগিয়ে যান</a>
+        <div class="pay-row"><span data-en="bKash">বিকাশ</span><span data-en="Nagad">নগদ</span><span data-en="Rocket">রকেট</span><span>Visa · Mastercard · Amex</span></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- INFO STRIP -->
+  <section class="strip" aria-label="এক নজরে">
+    <div class="wrap strip-grid">
+      <div class="strip-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <div><b data-en="Opening hours">খোলার সময়</b><span data-en="Every day, 9 am to 5 pm">প্রতিদিন সকাল ৯টা থেকে বিকেল ৫টা</span></div>
+      </div>
+      <div class="strip-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <div><b data-en="Address">ঠিকানা</b><span data-en="Mirpur-1, Dhaka 1216">মিরপুর-১, ঢাকা ১২১৬</span></div>
+      </div>
+      <div class="strip-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 17h4v4"/></svg>
+        <div><b data-en="Museum included">জাদুঘরসহ টিকিট</b><span data-en="The zoological museum is included in your ticket">প্রাণী জাদুঘরে প্রবেশ টিকিটের মধ্যেই</span></div>
+      </div>
+      <div class="strip-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M12 7v6h5l2 6M12 13l-3 7M8 10h8"/></svg>
+        <div><b data-en="Easy access">সহজ প্রবেশপথ</b><span data-en="Wide lane for wheelchairs and prams">হুইলচেয়ার ও শিশুদের গাড়ির জন্য প্রশস্ত লেন</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="eyebrow" data-en="How to buy">যেভাবে টিকিট কাটবেন</p><h2 data-en="From your phone to the gate in three steps">মাত্র তিন ধাপে মোবাইল থেকে প্রবেশপথে</h2></div>
+        <p data-en="Whether you buy online, at a kiosk or at the counter, the same ticket works at every entrance.">অনলাইন, কিওস্ক কিংবা কাউন্টার, যেখান থেকেই টিকিট কাটুন না কেন, সব প্রবেশপথে একই টিকিট গ্রহণযোগ্য।</p>
+      </div>
+      <div class="steps">
+        <article class="step-card"><span class="tag" aria-hidden="true">১</span>
+          <img class="step-illus" src="images/illustrations/step-pay.svg" alt="মোবাইলে টিকিট নির্বাচন ও মূল্য পরিশোধের চিত্র" width="320" height="210" loading="lazy">
+          <h3 data-en="Choose and pay">নির্বাচন ও পরিশোধ</h3>
+          <p data-en="Choose the day and the number of visitors, then pay with bKash, Nagad, Rocket or card.">ভ্রমণের দিন ও দর্শনার্থীর সংখ্যা ঠিক করে বিকাশ, নগদ, রকেট বা কার্ডে মূল্য পরিশোধ করুন।</p>
+        </article>
+        <article class="step-card"><span class="tag" aria-hidden="true">২</span>
+          <img class="step-illus" src="images/illustrations/step-qr.svg" alt="এসএমএসে পাওয়া QR টিকিটের চিত্র" width="320" height="210" loading="lazy">
+          <h3 data-en="Receive your QR ticket">QR টিকিট গ্রহণ</h3>
+          <p data-en="As soon as you pay, the ticket reaches you by SMS and email. No printing needed.">মূল্য পরিশোধের সঙ্গে সঙ্গে এসএমএস ও ইমেইলে টিকিট পৌঁছে যাবে। প্রিন্ট করার প্রয়োজন নেই।</p>
+        </article>
+        <article class="step-card"><span class="tag" aria-hidden="true">৩</span>
+          <img class="step-illus" src="images/illustrations/step-gate.svg" alt="QR স্ক্যান করে গেট দিয়ে প্রবেশের চিত্র" width="320" height="210" loading="lazy">
+          <h3 data-en="Scan and enter">স্ক্যান করে প্রবেশ</h3>
+          <p data-en="Scan the QR code at any entry lane and the gate opens in a moment.">যেকোনো প্রবেশ লেনে QR কোডটি স্ক্যান করুন, মুহূর্তেই গেট খুলে যাবে।</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANIMALS -->
+  <section class="section animals" id="animals">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="eyebrow" data-en="Residents of the zoo">চিড়িয়াখানার বাসিন্দা</p><h2 data-en="Who you will meet">যাদের দেখা মিলবে</h2></div>
+        <p data-en="From the Royal Bengal tiger to giraffes, elephants, spotted deer and colourful birds, all in one visit.">রয়েল বেঙ্গল টাইগার থেকে শুরু করে জিরাফ, হাতি, চিত্রা হরিণ আর রংবেরঙের পাখি, সবার দেখা মিলবে একই ভ্রমণে।</p>
+      </div>
+      <div class="bento">
+        <a class="tile t-tiger" href="#book">
+          <img loading="lazy" src="images/tiger-bnz.jpg" alt="জাতীয় চিড়িয়াখানায় দেয়ালে মাথা রেখে বিশ্রাম নিচ্ছে একটি বাঘ">
+          <div class="cap"><small data-en="National animal">জাতীয় প্রাণী</small><h3 data-en="Royal Bengal tiger">রয়েল বেঙ্গল টাইগার</h3><p data-en="The pride of Bangladesh and king of the Sundarbans.">বাংলাদেশের গর্ব, সুন্দরবনের রাজা।</p></div>
+        </a>
+        <a class="tile t-giraffe" href="#book">
+          <img loading="lazy" src="images/giraffe.jpg" alt="জাতীয় চিড়িয়াখানার একটি জিরাফ">
+          <div class="cap"><small data-en="The tallest animal">সবচেয়ে লম্বা প্রাণী</small><h3 data-en="Giraffe">জিরাফ</h3></div>
+        </a>
+        <a class="tile t-elephant" href="#book">
+          <img loading="lazy" src="images/elephant.jpg" alt="জাতীয় চিড়িয়াখানায় ছাউনির নিচে একটি এশীয় হাতি">
+          <div class="cap"><small data-en="Huge and gentle">বিশালদেহী ও শান্ত</small><h3 data-en="Asian elephant">এশীয় হাতি</h3></div>
+        </a>
+        <a class="tile t-deer" href="#book">
+          <img loading="lazy" src="images/deer.jpg" alt="জাতীয় চিড়িয়াখানায় চিত্রা হরিণের পাল">
+          <div class="cap"><small data-en="They live in herds">দল বেঁধে চলে</small><h3 data-en="Spotted deer">চিত্রা হরিণ</h3></div>
+        </a>
+        <a class="tile t-peacock" href="#book">
+          <img loading="lazy" src="images/peacock.jpg" alt="পেখম মেলে দাঁড়িয়ে আছে একটি ময়ূর" style="object-position:50% 35%">
+          <div class="cap"><small data-en="Feathers in full display">পেখম মেলা সৌন্দর্য</small><h3 data-en="Peacock">ময়ূর</h3></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- EID / CROWD -->
+  <section class="section" id="crowd">
+    <div class="wrap crowd-grid">
+      <div class="crowd-photo">
+        <img loading="lazy" src="images/eid-crowd.jpg" alt="ঈদের দিনে জাতীয় চিড়িয়াখানায় শিশু ও পরিবারের ভিড়">
+        <div class="crowd-badge"><b data-en="40,000">৪০,০০০</b><span data-en="the most tickets sold in a single day">একদিনে সর্বোচ্চ টিকিট বিক্রির সীমা</span></div>
+      </div>
+      <div class="crowd-copy">
+        <p class="eyebrow" data-en="Eid and holidays">ঈদ ও ছুটির দিন</p>
+        <h2 data-en="Relaxed visits even on the busiest days">ঈদের ভিড়েও নিশ্চিন্ত ভ্রমণ</h2>
+        <p data-en="Thousands of families visit the zoo during the Eid holidays. For everyone's safety, the number of tickets each day is limited. Check how many are left before you leave home.">ঈদের ছুটিতে হাজারো পরিবার চিড়িয়াখানায় বেড়াতে আসে। দর্শনার্থীদের নিরাপত্তার জন্য প্রতিদিনের টিকিটের সংখ্যা নির্দিষ্ট থাকে। বাসা থেকে বের হওয়ার আগেই জেনে নিন আর কতগুলো টিকিট বাকি আছে।</p>
+        <ul class="checks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span data-en="See how many tickets are left, as it changes">কতগুলো টিকিট বাকি আছে, তা সরাসরি দেখুন</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span data-en="Extra counters and kiosks open during Eid">ঈদে অতিরিক্ত কাউন্টার ও কিওস্ক খোলা থাকে</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span data-en="One QR code for the whole family">পুরো পরিবারের জন্য একটি QR কোড</span></li>
+        </ul>
+        <a class="btn btn-green" href="#book" data-en="Book ahead">আগেই টিকিট কাটুন</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISITOR INFORMATION -->
+  <section class="section plan" id="visit">
+    <div class="plan-bg"><img loading="lazy" src="images/lake.jpg" alt=""></div>
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="eyebrow" data-en="Visitor information">ভ্রমণ তথ্য</p><h2 data-en="What to know before you visit">ভ্রমণের আগে প্রয়োজনীয় তথ্য</h2></div>
+        <p data-en="Shady paths, lakes and plenty of places to sit. Allow at least three hours to see the whole zoo.">ছায়াঘেরা পথ, লেক আর পর্যাপ্ত বসার জায়গা রয়েছে। পুরো চিড়িয়াখানা ঘুরে দেখতে অন্তত তিন ঘণ্টা সময় হাতে রাখুন।</p>
+      </div>
+      <div class="plan-grid">
+        <div class="plan-card">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 9l2-5h14l2 5M9 13h6"/></svg><span data-en="Ticket prices">টিকিটের মূল্য</span></h3>
+          <dl>
+            <dt data-en="Adult">প্রাপ্তবয়স্ক</dt><dd class="price" data-p="50"></dd>
+            <dt data-en="Child (3 to 12 years)">শিশু (৩ থেকে ১২ বছর)</dt><dd class="price" data-p="20"></dd>
+            <dt data-en="Student (with ID)">শিক্ষার্থী (পরিচয়পত্রসহ)</dt><dd class="price" data-p="20"></dd>
+            <dt data-en="Zoological museum">প্রাণী জাদুঘর</dt><dd data-en="Included">অন্তর্ভুক্ত</dd>
+          </dl>
+        </div>
+        <div class="plan-card">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span data-en="Inside the zoo">চিড়িয়াখানার ভেতরে</span></h3>
+          <ul>
+            <li data-en="Zoological museum">প্রাণী জাদুঘর</li>
+            <li data-en="Rides for children at Shishu Park">শিশু পার্কে শিশুদের রাইড</li>
+            <li data-en="Lakeside paths and places to sit">লেকের পাশে হাঁটার পথ ও বসার জায়গা</li>
+            <li data-en="Help desk and first aid at the main gate">প্রধান ফটকে হেল্প ডেস্ক ও প্রাথমিক চিকিৎসা</li>
+          </ul>
+        </div>
+        <div class="plan-card">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17l1.5-7h9L18 17M8 21v-2M16 21v-2"/><circle cx="8" cy="14" r=".5"/><circle cx="16" cy="14" r=".5"/></svg><span data-en="How to get here">যেভাবে আসবেন</span></h3>
+          <p data-en="Take the metro to Mirpur-10 station, then a rickshaw or bus to the zoo at Mirpur-1. Buses run to Mirpur-1 from across Dhaka.">মেট্রোরেলে মিরপুর-১০ স্টেশনে নেমে রিকশা বা বাসে অল্প সময়েই মিরপুর-১-এ চিড়িয়াখানায় পৌঁছানো যায়। ঢাকার বিভিন্ন এলাকা থেকে মিরপুর-১ পর্যন্ত বাস চলাচল করে।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="wrap faq-grid">
+      <div>
+        <p class="eyebrow" data-en="Questions">প্রশ্নোত্তর</p>
+        <h2 class="faq-title" data-en="Good to know before you come">আসার আগে জেনে নিন</h2>
+      </div>
+      <div class="faq">
+        <details open><summary data-en="Do I need to print my ticket?">টিকিট কি প্রিন্ট করতে হবে?</summary><p data-en="No. Showing the QR code on your phone is enough. If you prefer paper, the counter or kiosk can print it for you.">না। মোবাইলে QR কোড দেখালেই চলবে। কাগজের টিকিট চাইলে কাউন্টার বা কিওস্ক থেকে প্রিন্ট করে নিতে পারবেন।</p></details>
+        <details><summary data-en="Can I buy one ticket for the whole family?">পুরো পরিবারের জন্য কি একটি টিকিট কাটা যায়?</summary><p data-en="Yes. Everyone in one booking can enter with a single QR code. Each person scans once at the gate.">হ্যাঁ। একটি বুকিংয়ের সবাই একটি QR কোড দিয়েই প্রবেশ করতে পারবেন। প্রবেশপথে প্রত্যেকে একবার করে স্ক্যান করবেন।</p></details>
+        <details><summary data-en="Where can I get a student ticket?">শিক্ষার্থী টিকিট কোথায় পাওয়া যাবে?</summary><p data-en="Student and disability tickets are sold at the counter, where staff check your ID card.">শিক্ষার্থী ও প্রতিবন্ধী ব্যক্তির টিকিট কাউন্টারে পাওয়া যাবে। সেখানে পরিচয়পত্র যাচাই করা হয়।</p></details>
+        <details><summary data-en="What happens if tickets sell out?">টিকিট শেষ হয়ে গেলে কী হবে?</summary><p data-en="Once the daily limit is reached, sales stop everywhere for visitor safety. You can choose another day on the booking form.">দৈনিক সীমা পূর্ণ হলে দর্শনার্থীদের নিরাপত্তার জন্য সব জায়গায় টিকিট বিক্রি বন্ধ হয়ে যায়। তখন বুকিং ফর্মে অন্য দিন নির্বাচন করুন।</p></details>
+        <details><summary data-en="Can I get a refund?">টিকিটের টাকা কি ফেরত পাওয়া যাবে?</summary><p data-en="Under the zoo's refund policy, unused tickets can be cancelled before the day of the visit.">চিড়িয়াখানার নীতিমালা অনুযায়ী, ব্যবহার না করা টিকিট ভ্রমণের দিনের আগে বাতিল করা যায়।</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="wrap">
+    <div class="cta-band">
+      <div>
+        <h2 data-en="Bring the family to the National Zoo">পরিবার নিয়ে ঘুরে আসুন জাতীয় চিড়িয়াখানায়</h2>
+        <p data-en="Buy a ticket in a minute and walk in without queuing.">এক মিনিটে টিকিট কাটুন, লাইন ছাড়াই প্রবেশ করুন।</p>
+      </div>
+      <a class="btn" href="#book" data-en="Buy tickets">টিকিট কাটুন</a>
+      <img class="cta-flower" src="images/illustrations/shapla.svg" alt="" aria-hidden="true">
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <img class="foot-landscape" src="images/illustrations/footer-landscape.svg" alt="" aria-hidden="true">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#top" style="margin-bottom:14px"><span class="logo-mark txt" aria-hidden="true">চি</span><span><b data-en="National Zoo">জাতীয় চিড়িয়াখানা</b><small data-en="Online tickets · proposed design">অনলাইন টিকিট · প্রস্তাবিত ডিজাইন</small></span></a>
+        <p style="font-size:15px;max-width:36ch" data-en="Mirpur-1, Dhaka 1216, Bangladesh. Open every day from 9 am to 5 pm.">মিরপুর-১, ঢাকা ১২১৬, বাংলাদেশ। প্রতিদিন সকাল ৯টা থেকে বিকেল ৫টা পর্যন্ত খোলা।</p>
+      </div>
+      <div>
+        <h3 data-en="Visit">ভ্রমণ</h3>
+        <ul><li><a href="#book" data-en="Buy tickets">টিকিট কাটুন</a></li><li><a href="#animals" data-en="Animals">প্রাণী</a></li><li><a href="#visit" data-en="Visitor information">ভ্রমণ তথ্য</a></li><li><a href="#faq" data-en="FAQ">প্রশ্নোত্তর</a></li></ul>
+      </div>
+      <div>
+        <h3 data-en="Help">সহায়তা</h3>
+        <ul><li data-en="Help desk at the main gate">প্রধান ফটকে হেল্প ডেস্ক</li><li><a href="my-ticket.html" data-en="Find my ticket">আমার টিকিট খুঁজুন</a></li><li data-en="Accessible entry lane: A1">প্রতিবন্ধীবান্ধব প্রবেশ লেন: A1</li></ul>
+      </div>
+    </div>
+    <p class="credits">
+      <span data-en="Photos from Wikimedia Commons:">ছবি: উইকিমিডিয়া কমন্স</span>
+      <a href="https://commons.wikimedia.org/wiki/File:Panthera_tigris_tigris_resting_head_on_wall_at_Bangladesh_National_Zoo.jpg">A S M Jobaer</a> (CC BY-SA 4.0),
+      <a href="https://commons.wikimedia.org/wiki/File:Giraffa_camelopardalis_portrait_at_Bangladesh_National_Zoo_02.jpg">A S M Jobaer</a> (CC BY-SA 4.0),
+      <a href="https://commons.wikimedia.org/wiki/File:Elephas_maximus_under_shelter_at_Bangladesh_National_Zoo_03.jpg">A S M Jobaer</a> (CC BY-SA 4.0),
+      <a href="https://commons.wikimedia.org/wiki/File:Chitra_Deers_at_Bangladesh_National_Zoo_(Axis_axis),(2).jpg">Syed Sajidul Islam</a> (CC BY-SA 4.0),
+      <a href="https://commons.wikimedia.org/wiki/File:Paonroue.JPG">Jebulon</a> (CC BY-SA 3.0),
+      <a href="https://commons.wikimedia.org/wiki/File:Children_Celebrating_Eid_At_Bangladesh_National_Zoo_Dhaka_2025-03-31_(PID-0002693).jpg">Press Information Department</a> (Public domain),
+      <a href="https://commons.wikimedia.org/wiki/File:Lake_view_at_Bangladesh_National_Zoo.jpg">Borhan</a> (CC BY-SA 4.0).
+    </p>
+    <p class="foot-note" data-en="Proposed design by Icebreakers Limited. Opening hours, prices and ticket figures are sample values for review.">প্রস্তাবিত ডিজাইন: Icebreakers Limited। খোলার সময়, টিকিটের মূল্য ও সংখ্যা পর্যালোচনার জন্য দেওয়া নমুনা তথ্য।</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="js/common.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
