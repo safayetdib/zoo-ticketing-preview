@@ -86,7 +86,7 @@
   const today = ymd(new Date());
   const stateOf = t => (t.date > today ? "up" : t.date === today ? "today" : "done");
   const stateLabel = s => (s === "up" ? L("আসন্ন", "Upcoming") : s === "today" ? L("আজ", "Today") : L("শেষ হয়েছে", "Visited"));
-  const LOGO = {};
+  const LOGO = {bkash: "images/payments/bkash.svg", rocket: "images/payments/rocket.svg", nagad: "images/payments/nagad.png"};
 
   const ticketItem = t => {
     const d = parseYmd(t.date), s = stateOf(t);
