@@ -234,7 +234,46 @@ window.NZ = (() => {
     if (lb) lb.addEventListener("click", () => { lang = lang === "bn" ? "en" : "bn"; store.set("nz-site-lang", lang); applyLang(); });
   }
 
-  function start() { initHeader(); applyLang(); }
+  /* ---------- demo switcher: jump between every screen while presenting ---------- */
+  const SCREENS = [
+    {group: ["দর্শনার্থী", "Visitors"], items: [
+      ["index.html", "হোম পেজ", "Home page"],
+      ["index.html#book", "টিকিট কাটুন", "Buy tickets"],
+      ["my-ticket.html", "আমার টিকিট", "My tickets"],
+    ]},
+    {group: ["কর্মী", "Staff"], items: [
+      ["staff.html", "স্টাফ পোর্টাল", "Staff portal"],
+      ["counter.html", "টিকিট কাউন্টার", "Ticket counter"],
+      ["kiosk.html", "সেলফ-সার্ভিস কিওস্ক", "Self-service kiosk"],
+      ["gate.html", "গেট ও স্ক্যানার", "Gate and scanner"],
+      ["admin.html", "অ্যাডমিন ড্যাশবোর্ড", "Admin dashboard"],
+    ]},
+  ];
+  function initSwitcher() {
+    if ($("#demoSwitch")) return;
+    const here = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+    const wrap = document.createElement("div");
+    wrap.className = "demo-switch";
+    wrap.id = "demoSwitch";
+    document.body.appendChild(wrap);
+    let open = false;
+    function render() {
+      const cur = SCREENS.flatMap(g => g.items).find(([href]) => href === here) || SCREENS[0].items.find(([h]) => h === here.split("#")[0]);
+      wrap.innerHTML = `<button type="button" class="ds-btn" aria-haspopup="true" aria-expanded="${open}" aria-controls="dsMenu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span><small>${L("ডেমো · স্ক্রিন বদলান", "Demo · switch screen")}</small><b>${esc(cur ? L(cur[1], cur[2]) : L("স্ক্রিন বেছে নিন", "Choose a screen"))}</b></span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+        <div class="ds-menu" id="dsMenu" ${open ? "" : "hidden"}>${SCREENS.map(g => `<p class="ds-group">${L(g.group[0], g.group[1])}</p>${g.items.map(([href, bn, en]) => `<a href="${href}" ${href === here ? 'aria-current="page"' : ""}>${esc(L(bn, en))}</a>`).join("")}`).join("")}</div>`;
+    }
+    const setOpen = v => { open = v; render(); if (v) { const a = wrap.querySelector(".ds-menu a"); if (a) a.focus(); } };
+    wrap.addEventListener("click", e => { if (e.target.closest(".ds-btn")) setOpen(!open); });
+    document.addEventListener("click", e => { if (open && !e.composedPath().includes(wrap)) setOpen(false); });
+    document.addEventListener("keydown", e => { if (open && e.key === "Escape") { setOpen(false); wrap.querySelector(".ds-btn").focus(); } });
+    langSubs.push(render);
+    render();
+  }
+
+  function start() { initHeader(); initSwitcher(); applyLang(); }
 
   return {
     $, $$, store, session, L, num, tk, fmt, toLatin, esc, ymd, parseYmd, longDate,

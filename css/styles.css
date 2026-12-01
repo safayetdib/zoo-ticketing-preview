@@ -404,3 +404,22 @@ body { padding-bottom: 44px; }
 /* banner removed: no bottom padding needed */
 body { padding-bottom: 0; }
 .demo-note { font-size: 14px; color: #CDEBDD; }
+
+/* ---------- demo switcher (every page) ---------- */
+.demo-switch { position: fixed; z-index: 80; left: max(16px, env(safe-area-inset-left, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); font-family: var(--f-body); }
+.ds-btn { display: flex; align-items: center; gap: 10px; border: 0; border-radius: 999px; padding: 8px 14px 8px 10px; min-height: 52px; background: #0F241A; color: #fff; cursor: pointer; box-shadow: 0 10px 28px rgba(0, 0, 0, .3); font: inherit; text-align: left; }
+.ds-btn:hover { background: #00382A; }
+.ds-btn svg { width: 22px; height: 22px; flex: none; color: var(--sun); }
+.ds-btn .chev { width: 16px; height: 16px; color: #BFE3D2; transition: transform .15s; }
+.ds-btn[aria-expanded="false"] .chev { transform: rotate(180deg); }
+.ds-btn span { display: flex; flex-direction: column; line-height: 1.25; }
+.ds-btn small { font-size: 11px; color: #BFE3D2; font-weight: 600; letter-spacing: .02em; }
+.ds-btn b { font-size: 15px; white-space: nowrap; }
+.ds-menu { position: absolute; left: 0; bottom: calc(100% + 10px); width: 250px; max-height: 70vh; overflow-y: auto; background: #fff; color: var(--ink); border-radius: 18px; padding: 8px; box-shadow: 0 20px 50px rgba(0, 0, 0, .3); border: 1px solid var(--line); }
+.ds-menu[hidden] { display: none; }
+.ds-group { font-size: 12px; font-weight: 700; color: var(--red); padding: 10px 12px 4px; margin: 0; }
+.ds-menu a { display: block; padding: 10px 12px; border-radius: 10px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; }
+.ds-menu a:hover, .ds-menu a:focus-visible { background: var(--green-50); }
+.ds-menu a[aria-current="page"] { background: var(--green-700); color: #fff; }
+@media (max-width: 560px) { .ds-btn small { display: none; } .ds-btn { min-height: 46px; padding: 6px 12px 6px 9px; } .ds-btn b { font-size: 14px; } }
+@media print { .demo-switch { display: none !important; } }
