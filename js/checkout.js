@@ -63,12 +63,19 @@
     $("#lines").innerHTML = lines.map(([a, b]) => `<li><span>${a}</span><span>${b}</span></li>`).join("");
     $("#sumTotal").textContent = tk(total);
     $("#payBtn").textContent = L(`${tk(total)} পরিশোধ করুন`, `Pay ${tk(total)}`);
+    if (expired) renderExpired();
     $$(".pm").forEach(b => b.setAttribute("aria-checked", String(b.dataset.m === method)));
     renderPrefill();
     tick();
   }
 
   /* ---------- hold timer ---------- */
+  function renderExpired() {
+    $("#hold span").textContent = L("সময় শেষ। টিকিট আর সংরক্ষিত নেই।", "Time is up. Your tickets are no longer held.");
+    $("#holdTime").innerHTML = `<a class="btn btn-red hold-cta" href="index.html#book">${L("হোমপেজে গিয়ে আবার টিকিট কাটুন", "Back to the home page to book again")}</a>`;
+    $("#payBtn").textContent = L("হোমপেজে গিয়ে আবার টিকিট কাটুন", "Back to the home page to book again");
+    $("#payBtn").disabled = false;
+  }
   function tick() {
     const left = Math.max(0, heldAt + HOLD_MS - Date.now());
     const m = Math.floor(left / 60000), s = Math.floor((left % 60000) / 1000);
@@ -76,9 +83,9 @@
     if (left === 0 && !expired) {
       expired = true;
       clearInterval(timer);
+      NZ.session.del(holdKey);
       $("#hold").classList.add("expired");
-      $("#hold span").innerHTML = L('সময় শেষ। <a href="index.html#book" style="color:#fff">আবার টিকিট নির্বাচন করুন</a>।', 'Time is up. <a href="index.html#book" style="color:#fff">Choose your tickets again</a>.');
-      $("#payBtn").disabled = true;
+      renderExpired();
     }
   }
   const timer = setInterval(tick, 1000);
@@ -175,7 +182,8 @@
   }
 
   $("#payBtn").addEventListener("click", () => {
-    if (expired || !validate(true)) return;
+    if (expired) { location.href = "index.html#book"; return; }
+    if (!validate(true)) return;
     NZ.session.set("nz-contact", contact());
     openGateway();
   });

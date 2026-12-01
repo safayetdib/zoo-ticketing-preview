@@ -237,3 +237,8 @@
 .remember { display: flex; gap: 10px; align-items: center; font-size: 15px; cursor: pointer; }
 .remember input { width: 20px; height: 20px; accent-color: var(--green-700); flex: none; }
 .saved-num { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: var(--green-50); border-radius: var(--r-sm); padding: 10px 14px; margin-bottom: 12px; font-size: 15px; }
+
+/* expired hold: offer a way back */
+.hold.expired { flex-wrap: wrap; }
+.hold.expired time { margin-left: auto; font-size: inherit; }
+.hold .hold-cta { min-height: 40px; padding: 6px 16px; font-size: 15px; background: #fff; color: var(--red-deep); box-shadow: none; }
