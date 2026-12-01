@@ -25,7 +25,9 @@
   const total = NZ.orderTotal(sel);
   // hold starts once per selection; a refresh keeps the same countdown
   const holdKey = "nz-hold-" + d.key + "-" + sel.adult + "-" + sel.child + "-" + sel.infant;
-  let heldAt = Number(NZ.session.get(holdKey)) || Date.now();
+  // keep the countdown across a refresh, but never reuse a hold that already ran out
+  let heldAt = Number(NZ.session.get(holdKey)) || 0;
+  if (!heldAt || Date.now() - heldAt >= HOLD_MS) heldAt = Date.now();
   NZ.session.set(holdKey, heldAt);
   let method = null, expired = false;
   const F = {phone: $("#phone"), name: $("#name"), email: $("#email")};
