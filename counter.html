@@ -10,11 +10,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/styles.css?v=20261201d">
-<link rel="stylesheet" href="css/pages.css?v=20261201d">
-<link rel="stylesheet" href="css/staff.css?v=20261201d">
+<link rel="stylesheet" href="css/styles.css?v=20261201f">
+<link rel="stylesheet" href="css/pages.css?v=20261201f">
+<link rel="stylesheet" href="css/staff.css?v=20261201f">
 </head>
-<body class="subpage staff" data-title-bn="টিকিট কাউন্টার · জাতীয় চিড়িয়াখানা" data-title-en="Ticket counter · National Zoo">
+<body class="subpage staff pos-page" data-title-bn="টিকিট কাউন্টার · জাতীয় চিড়িয়াখানা" data-title-en="Ticket counter · National Zoo">
 <header class="site-header solid" id="top">
   <div class="wrap nav">
     <a class="logo" href="staff.html"><span class="logo-mark flag"><img src="images/bd-flag.svg" alt="" width="50" height="30"></span><span><b data-en="National Zoo">জাতীয় চিড়িয়াখানা</b><small data-en="Staff portal">স্টাফ পোর্টাল</small></span></a>
@@ -26,13 +26,37 @@
   </div>
 </header>
 <main class="wrap">
-<div class="page-title"><div><p class="eyebrow" data-en="Cashier">ক্যাশিয়ার</p><h1 data-en="Ticket counter">টিকিট কাউন্টার</h1><p id="leftToday"></p></div>
-  <div class="field"><label for="point" data-en="This counter">এই কাউন্টার</label><select class="input select" id="point"></select></div></div>
-<div class="pos"><div class="panel" id="sell"></div><div><div class="panel shift" id="shift"></div><div class="panel" id="recent" style="margin-top:16px"></div></div></div>
+<div class="pos-bar" role="region" aria-label="কাউন্টারের তথ্য">
+  <label class="pb-item"><span data-en="Counter">কাউন্টার</span><select class="pb-select" id="point"></select></label>
+  <div class="pb-item"><span data-en="Cashier">ক্যাশিয়ার</span><b data-en="Cashier 01 (demo)">ক্যাশিয়ার ০১ (ডেমো)</b></div>
+  <div class="pb-item"><span data-en="Shift started">শিফট শুরু</span><b id="shiftStart"></b></div>
+  <div class="pb-item"><span data-en="Tickets left today">আজ বাকি টিকিট</span><b id="leftToday"></b></div>
+  <div class="pb-actions"><button class="pb-btn" type="button" id="reprintBtn" data-en="Last receipt">শেষ রসিদ</button><button class="pb-btn" type="button" id="drawerBtn" data-en="Open drawer">ড্রয়ার খুলুন</button></div>
+</div>
+<div class="pos2">
+  <section class="panel pos-items" aria-labelledby="itemsTitle">
+    <div class="sec-head"><h2 id="itemsTitle" data-en="Tickets">টিকিট</h2><span class="hint" data-en="Tap to add">যোগ করতে চাপ দিন</span></div>
+    <div class="tiles" id="tiles"></div>
+    <div id="idcheck"></div>
+    <p class="kbd-hint"><kbd>Enter</kbd> <span data-en="complete sale">বিক্রি সম্পন্ন</span> · <kbd>Esc</kbd> <span data-en="clear sale">বিক্রি মুছুন</span> · <kbd>0–9</kbd> <span data-en="cash received">প্রাপ্ত টাকা</span></p>
+  </section>
+  <section class="panel pos-cart" id="cart" aria-live="polite"></section>
+</div>
+<div class="tabs" role="tablist" aria-label="শিফট" style="margin-top:22px">
+  <button type="button" role="tab" id="tab-recent" aria-controls="pane-recent" aria-selected="true" data-en="Recent sales">সাম্প্রতিক বিক্রি</button>
+  <button type="button" role="tab" id="tab-shift" aria-controls="pane-shift" aria-selected="false" data-en="Shift report">শিফট রিপোর্ট</button>
+</div>
+<section class="panel tab-pane" role="tabpanel" id="pane-recent" aria-labelledby="tab-recent"></section>
+<section class="panel tab-pane" role="tabpanel" id="pane-shift" aria-labelledby="tab-shift" hidden></section>
+<div class="modal" id="receiptModal" hidden role="dialog" aria-modal="true" aria-labelledby="rcTitle">
+  <div class="dialog"><div class="top"><h2 id="rcTitle" data-en="Sale complete">বিক্রি সম্পন্ন</h2><button type="button" class="close-x" id="rcClose" aria-label="বন্ধ করুন">×</button></div>
+    <div class="body" id="rcBody"></div></div>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
 </main>
 <footer class="staff-foot"><span data-en="This is a demo / prototype. No real tickets are sold and no money is taken.">এটি একটি ডেমো / প্রোটোটাইপ। কোনো আসল টিকিট বিক্রি হয় না এবং কোনো টাকা কাটা হয় না।</span></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-<script src="js/common.js?v=20261201d"></script>
-<script src="js/counter.js?v=20261201d"></script>
+<script src="js/common.js?v=20261201f"></script>
+<script src="js/counter.js?v=20261201f"></script>
 </body>
 </html>
