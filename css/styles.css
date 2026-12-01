@@ -423,3 +423,10 @@ body { padding-bottom: 0; }
 .ds-menu a[aria-current="page"] { background: var(--green-700); color: #fff; }
 @media (max-width: 560px) { .ds-btn small { display: none; } .ds-btn { min-height: 46px; padding: 6px 12px 6px 9px; } .ds-btn b { font-size: 14px; } }
 @media print { .demo-switch { display: none !important; } }
+
+/* ---------- always use the site's light design ----------
+   Some viewers (and dark-themed apps) switch the page into a dark colour scheme,
+   which makes browser-default button text white on our white buttons. */
+:root, :root[data-theme="dark"], :root[data-theme="light"] { color-scheme: light !important; }
+button, select, input, textarea { color: var(--ink); }
+input[type="checkbox"], input[type="radio"] { color-scheme: light; background-color: #fff; }
