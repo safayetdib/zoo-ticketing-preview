@@ -400,3 +400,7 @@ body { padding-bottom: 44px; }
   .lang-btn { padding: 4px 10px; font-size: 13px; }
   .nav { gap: 8px; }
 }
+
+/* banner removed: no bottom padding needed */
+body { padding-bottom: 0; }
+.demo-note { font-size: 14px; color: #CDEBDD; }
