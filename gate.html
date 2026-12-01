@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>গেট ও স্ক্যানার · জাতীয় চিড়িয়াখানা</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#00382A">
+<link rel="icon" href="images/bd-flag.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/styles.css?v=20261201b">
+<link rel="stylesheet" href="css/pages.css?v=20261201b">
+<link rel="stylesheet" href="css/staff.css?v=20261201b">
+</head>
+<body class="subpage staff" data-title-bn="গেট ও স্ক্যানার · জাতীয় চিড়িয়াখানা" data-title-en="Gate and scanner · National Zoo">
+<header class="site-header solid" id="top">
+  <div class="wrap nav">
+    <a class="logo" href="staff.html"><span class="logo-mark flag"><img src="images/bd-flag.svg" alt="" width="50" height="30"></span><span><b data-en="National Zoo">জাতীয় চিড়িয়াখানা</b><small data-en="Staff portal">স্টাফ পোর্টাল</small></span></a>
+    <ul class="menu" id="menu" hidden><li><a href="counter.html" data-en="Counter">কাউন্টার</a></li><li><a href="kiosk.html" data-en="Kiosk">কিওস্ক</a></li><li><a href="gate.html" data-en="Gate" aria-current="page">গেট</a></li><li><a href="admin.html" data-en="Admin">অ্যাডমিন</a></li><li><a href="index.html" data-en="Website">ওয়েবসাইট</a></li></ul>
+    <div class="nav-tools">
+      <button class="lang-btn" id="lang" type="button" aria-label="Switch to English">English</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-controls="menu" aria-expanded="false" aria-label="মেনু"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+<div class="page-title"><div><p class="eyebrow" data-en="Entry control">প্রবেশ নিয়ন্ত্রণ</p><h1 id="gateTitle"></h1></div>
+  <div class="chips" style="align-items:flex-end">
+    <div class="field"><label for="mode" data-en="Checkpoint">চেকপয়েন্ট</label><select class="input select" id="mode"><option value="entry" data-en="Entry lane">প্রবেশ লেন</option><option value="exit" data-en="Exit counter">বের হওয়ার লেন</option></select></div>
+    <div class="field" id="laneField"><label for="lane" data-en="Lane">লেন</label><select class="input select" id="lane" style="min-width:120px"></select></div>
+  </div></div>
+<div id="entryView" class="gate">
+  <div style="display:grid;gap:16px">
+    <p class="banner-bad" id="laneDown" hidden></p>
+    <label class="scan-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/></svg><span data-en="Scan QR with camera">ক্যামেরায় QR স্ক্যান করুন</span><small data-en="Opens the phone camera. Take a photo of the ticket's QR code.">ফোনের ক্যামেরা খুলবে। টিকিটের QR কোডের ছবি তুলুন।</small><input type="file" accept="image/*" capture="environment" id="photo"></label>
+    <form class="panel" id="manualForm" novalidate><div class="field"><label for="manual" data-en="Or type the ticket number">অথবা টিকিট নম্বর লিখুন</label><div style="display:flex;gap:8px"><input class="input" id="manual" autocomplete="off" placeholder="NZ1203-K7Q2M" style="text-transform:uppercase"><button class="btn btn-green" type="submit" data-en="Check">যাচাই</button></div></div></form>
+    <div class="panel"><h3 data-en="Today's tickets">আজকের টিকিট</h3><p class="hint" style="margin:-6px 0 12px" data-en="Tap one to scan it, as the lane reader would.">লেনের রিডারের মতো স্ক্যান করতে একটিতে চাপ দিন।</p><div class="quick" id="quick"></div></div>
+  </div>
+  <div id="result" aria-live="polite"></div>
+</div>
+<div id="exitView" class="gate" hidden>
+  <div class="panel" style="text-align:center;display:grid;gap:16px;justify-items:center"><p class="eyebrow" data-en="People inside now">এখন ভেতরে আছেন</p><p class="bigcount" id="inside"></p><p class="hint" data-en="Exit lanes count people leaving. No ticket is needed to leave.">বের হওয়ার লেন মানুষ গণনা করে। বের হতে টিকিট লাগে না।</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn btn-red" type="button" id="exit1" data-en="One person left">একজন বের হলেন</button><button class="btn btn-line" type="button" id="exit5" data-en="Five people left">পাঁচজন বের হলেন</button></div></div>
+  <div class="panel"><h3 data-en="Why count exits?">বের হওয়া কেন গণনা করা হয়?</h3><p class="hint" data-en="Entries minus exits gives the live number inside. Emergency exits stay separate and never depend on this system.">প্রবেশ থেকে বের হওয়া বাদ দিলে ভেতরের লাইভ সংখ্যা পাওয়া যায়। জরুরি বহির্গমন পথ আলাদা, এই ব্যবস্থার ওপর নির্ভর করে না।</p></div>
+</div>
+</main>
+<footer class="staff-foot"><span data-en="This is a demo / prototype. No real tickets are sold and no money is taken.">এটি একটি ডেমো / প্রোটোটাইপ। কোনো আসল টিকিট বিক্রি হয় না এবং কোনো টাকা কাটা হয় না।</span></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+<script src="js/common.js?v=20261201b"></script>
+<script src="js/gate.js?v=20261201b"></script>
+</body>
+</html>

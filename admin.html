@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>অ্যাডমিন ড্যাশবোর্ড · জাতীয় চিড়িয়াখানা</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#00382A">
+<link rel="icon" href="images/bd-flag.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/styles.css?v=20261201b">
+<link rel="stylesheet" href="css/pages.css?v=20261201b">
+<link rel="stylesheet" href="css/staff.css?v=20261201b">
+</head>
+<body class="subpage staff" data-title-bn="অ্যাডমিন ড্যাশবোর্ড · জাতীয় চিড়িয়াখানা" data-title-en="Admin dashboard · National Zoo">
+<header class="site-header solid" id="top">
+  <div class="wrap nav">
+    <a class="logo" href="staff.html"><span class="logo-mark flag"><img src="images/bd-flag.svg" alt="" width="50" height="30"></span><span><b data-en="National Zoo">জাতীয় চিড়িয়াখানা</b><small data-en="Staff portal">স্টাফ পোর্টাল</small></span></a>
+    <ul class="menu" id="menu" hidden><li><a href="counter.html" data-en="Counter">কাউন্টার</a></li><li><a href="kiosk.html" data-en="Kiosk">কিওস্ক</a></li><li><a href="gate.html" data-en="Gate">গেট</a></li><li><a href="admin.html" data-en="Admin" aria-current="page">অ্যাডমিন</a></li><li><a href="index.html" data-en="Website">ওয়েবসাইট</a></li></ul>
+    <div class="nav-tools">
+      <button class="lang-btn" id="lang" type="button" aria-label="Switch to English">English</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-controls="menu" aria-expanded="false" aria-label="মেনু"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+<div class="page-title"><div><p class="eyebrow" data-en="Management">ব্যবস্থাপনা</p><h1 data-en="Admin dashboard">অ্যাডমিন ড্যাশবোর্ড</h1><p id="today"></p></div></div>
+<div class="tabs" role="tablist" aria-label="অ্যাডমিন">
+  <button type="button" role="tab" id="tab-overview" aria-controls="pane-overview" aria-selected="true" data-en="Overview">সারসংক্ষেপ</button>
+  <button type="button" role="tab" id="tab-tickets" aria-controls="pane-tickets" aria-selected="false" data-en="Tickets">টিকিট</button>
+  <button type="button" role="tab" id="tab-recon" aria-controls="pane-recon" aria-selected="false" data-en="Reconciliation">হিসাব মিলানো</button>
+  <button type="button" role="tab" id="tab-settings" aria-controls="pane-settings" aria-selected="false" data-en="Settings">সেটিং</button>
+</div>
+<section class="tab-pane" role="tabpanel" id="pane-overview" aria-labelledby="tab-overview"></section>
+<section class="tab-pane" role="tabpanel" id="pane-tickets" aria-labelledby="tab-tickets" hidden></section>
+<section class="tab-pane" role="tabpanel" id="pane-recon" aria-labelledby="tab-recon" hidden></section>
+<section class="tab-pane" role="tabpanel" id="pane-settings" aria-labelledby="tab-settings" hidden></section>
+</main>
+<footer class="staff-foot"><span data-en="This is a demo / prototype. No real tickets are sold and no money is taken.">এটি একটি ডেমো / প্রোটোটাইপ। কোনো আসল টিকিট বিক্রি হয় না এবং কোনো টাকা কাটা হয় না।</span></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="js/common.js?v=20261201b"></script>
+<script src="js/admin.js?v=20261201b"></script>
+</body>
+</html>

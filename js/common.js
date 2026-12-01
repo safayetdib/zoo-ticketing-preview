@@ -29,8 +29,15 @@ window.NZ = (() => {
   const longDate = d => (lang === "bn" ? WD_BN_FULL[d.getDay()] + ", " + fmt(d, {day: "numeric", month: "long", year: "numeric"}) : fmt(d, {weekday: "long", day: "numeric", month: "long", year: "numeric"}));
 
   /* ---------- tariff (sample) ---------- */
-  const PRICE = {adult: 50, child: 20, infant: 0};
-  const DAILY_LIMIT = 40000;
+  const PRICE = {adult: 50, child: 20, infant: 0, student: 20, disabled: 0};
+  /* ---------- settings the admin can change (kept in this browser for the demo) ---------- */
+  const DEFAULT_CONFIG = {dailyLimit: 40000, lanesDown: [], internetDown: false};
+  const config = {
+    get() { try { return {...DEFAULT_CONFIG, ...(JSON.parse(store.get("nz-config", "null")) || {})}; } catch (e) { return {...DEFAULT_CONFIG}; } },
+    set(patch) { store.set("nz-config", JSON.stringify({...config.get(), ...patch})); },
+    reset() { try { localStorage.removeItem("nz-config"); } catch (e) {} },
+  };
+  const DAILY_LIMIT = Math.max(1, Number(config.get().dailyLimit) || 40000);
   const BOOKING_DAYS = 7;
   const MAX_PER_TYPE = 10;
 
@@ -42,7 +49,10 @@ window.NZ = (() => {
     const sold = wd === 6 ? base : Math.max(0, Math.round(base * (i === 0 ? 1 : 1 - i * 0.06)));
     return {date: d, key: ymd(d), wd, sold: wd === 5 ? DAILY_LIMIT : Math.min(DAILY_LIMIT, sold)};
   });
-  const leftOf = d => Math.max(0, DAILY_LIMIT - d.sold);
+  // sample sales plus the real tickets sold on this device for that day
+  const realSold = key => tickets.all().filter(t => t.date === key && t.status !== "void").reduce((a, t) => a + (t.persons || 0), 0);
+  const soldOf = d => Math.min(DAILY_LIMIT, d.sold + realSold(d.key));
+  const leftOf = d => Math.max(0, DAILY_LIMIT - soldOf(d));
   const status = d => (leftOf(d) === 0 ? "out" : leftOf(d) < DAILY_LIMIT * 0.15 ? "low" : "ok");
   const firstOpen = () => Math.max(0, days.findIndex(d => leftOf(d) > 0));
   const dayIndex = key => days.findIndex(d => d.key === key);
@@ -104,9 +114,37 @@ window.NZ = (() => {
   }
   const tickets = {
     all() { try { return JSON.parse(store.get("nz-tickets", "[]")) || []; } catch (e) { return []; } },
-    save(t) { const list = tickets.all().filter(x => x.id !== t.id); list.unshift(t); store.set("nz-tickets", JSON.stringify(list.slice(0, 50))); },
+    save(t) { const list = tickets.all().filter(x => x.id !== t.id); list.unshift(t); store.set("nz-tickets", JSON.stringify(list.slice(0, 500))); },
     find(id) { return tickets.all().find(t => t.id === id) || null; },
+    update(id, patch) {
+      const list = tickets.all(), i = list.findIndex(x => x.id === id);
+      if (i < 0) return null;
+      list[i] = {...list[i], ...patch};
+      store.set("nz-tickets", JSON.stringify(list));
+      return list[i];
+    },
   };
+  // one place that creates a ticket for every channel (online, counter, kiosk)
+  function issueTicket(o) {
+    const q = {adult: o.adult || 0, child: o.child || 0, infant: o.infant || 0, student: o.student || 0, disabled: o.disabled || 0};
+    const persons = q.adult + q.child + q.infant + q.student + q.disabled;
+    const id = newTicketId(o.date);
+    const t = {
+      id, date: o.date, persons, sig: sign(id, o.date, persons), ...q,
+      amount: orderTotal(q), method: o.method, channel: o.channel || "online", point: o.point || "WEB",
+      phone: o.phone || "", name: o.name || "", email: o.email || "",
+      cashReceived: o.cashReceived || 0, docChecked: !!o.docChecked,
+      status: "valid", entries: [],
+      txn: "TX" + Date.now().toString(36).toUpperCase() + Math.floor(Math.random() * 1296).toString(36).toUpperCase().padStart(2, "0"),
+      createdAt: new Date().toISOString(),
+    };
+    tickets.save(t);
+    return t;
+  }
+  // re-render when another tab (counter, gate, kiosk, admin) changes tickets or settings
+  const storeSubs = [];
+  window.addEventListener("storage", e => { if (["nz-tickets", "nz-config", "nz-gate-log"].includes(e.key)) storeSubs.forEach(f => f(e.key)); });
+  const onStore = f => { storeSubs.push(f); };
   /* ---------- login by mobile number (demo: kept in this browser for 30 days) ---------- */
   const AUTH_DAYS = 30;
   const auth = {
@@ -145,10 +183,11 @@ window.NZ = (() => {
     return h1.toString(36) + h2.toString(36);
   }
 
-  const orderTotal = o => o.adult * PRICE.adult + o.child * PRICE.child;
+  const orderTotal = o => (o.adult || 0) * PRICE.adult + (o.child || 0) * PRICE.child + (o.student || 0) * PRICE.student;
   const maskPhone = p => (p ? p.slice(0, 3) + "•••••" + p.slice(-3) : "");
   const METHOD = {
     bkash: {bn: "বিকাশ", en: "bKash"}, nagad: {bn: "নগদ", en: "Nagad"}, rocket: {bn: "রকেট", en: "Rocket"}, card: {bn: "কার্ড", en: "Card"},
+    cash: {bn: "নগদ টাকা", en: "Cash"}, mfs: {bn: "MFS QR", en: "MFS QR"},
   };
   const methodName = m => (METHOD[m] ? L(METHOD[m].bn, METHOD[m].en) : m);
 
@@ -199,8 +238,8 @@ window.NZ = (() => {
 
   return {
     $, $$, store, session, L, num, tk, fmt, toLatin, esc, ymd, parseYmd, longDate,
-    PRICE, DAILY_LIMIT, MAX_PER_TYPE, days, leftOf, status, firstOpen, dayIndex, calendar,
-    sign, newTicketId, payload, qrSvg, tickets, orderTotal, maskPhone, methodName, auth, txnId, profile, lastQty,
+    PRICE, DAILY_LIMIT, MAX_PER_TYPE, days, leftOf, soldOf, status, firstOpen, dayIndex, calendar, config,
+    sign, newTicketId, payload, qrSvg, tickets, issueTicket, onStore, orderTotal, maskPhone, methodName, auth, txnId, profile, lastQty,
     get lang() { return lang; }, onLang, applyLang, start,
   };
 })();

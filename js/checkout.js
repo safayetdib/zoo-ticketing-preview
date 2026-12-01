@@ -168,6 +168,7 @@
       id, date: d.key, persons, sig: NZ.sign(id, d.key, persons),
       adult: sel.adult, child: sel.child, infant: sel.infant,
       amount: total, method, phone: c.phone, name: c.name, email: c.email,
+      channel: "online", point: "WEB", status: "valid", entries: [],
       txn: "TX" + Date.now().toString(36).toUpperCase() + Math.floor(Math.random() * 1296).toString(36).toUpperCase().padStart(2, "0"),
       createdAt: new Date().toISOString(),
     });

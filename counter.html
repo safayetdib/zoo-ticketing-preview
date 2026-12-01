@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>টিকিট কাউন্টার · জাতীয় চিড়িয়াখানা</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#00382A">
+<link rel="icon" href="images/bd-flag.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/styles.css?v=20261201b">
+<link rel="stylesheet" href="css/pages.css?v=20261201b">
+<link rel="stylesheet" href="css/staff.css?v=20261201b">
+</head>
+<body class="subpage staff" data-title-bn="টিকিট কাউন্টার · জাতীয় চিড়িয়াখানা" data-title-en="Ticket counter · National Zoo">
+<header class="site-header solid" id="top">
+  <div class="wrap nav">
+    <a class="logo" href="staff.html"><span class="logo-mark flag"><img src="images/bd-flag.svg" alt="" width="50" height="30"></span><span><b data-en="National Zoo">জাতীয় চিড়িয়াখানা</b><small data-en="Staff portal">স্টাফ পোর্টাল</small></span></a>
+    <ul class="menu" id="menu" hidden><li><a href="counter.html" data-en="Counter" aria-current="page">কাউন্টার</a></li><li><a href="kiosk.html" data-en="Kiosk">কিওস্ক</a></li><li><a href="gate.html" data-en="Gate">গেট</a></li><li><a href="admin.html" data-en="Admin">অ্যাডমিন</a></li><li><a href="index.html" data-en="Website">ওয়েবসাইট</a></li></ul>
+    <div class="nav-tools">
+      <button class="lang-btn" id="lang" type="button" aria-label="Switch to English">English</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-controls="menu" aria-expanded="false" aria-label="মেনু"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+<div class="page-title"><div><p class="eyebrow" data-en="Cashier">ক্যাশিয়ার</p><h1 data-en="Ticket counter">টিকিট কাউন্টার</h1><p id="leftToday"></p></div>
+  <div class="field"><label for="point" data-en="This counter">এই কাউন্টার</label><select class="input select" id="point"></select></div></div>
+<div class="pos"><div class="panel" id="sell"></div><div><div class="panel shift" id="shift"></div><div class="panel" id="recent" style="margin-top:16px"></div></div></div>
+</main>
+<footer class="staff-foot"><span data-en="This is a demo / prototype. No real tickets are sold and no money is taken.">এটি একটি ডেমো / প্রোটোটাইপ। কোনো আসল টিকিট বিক্রি হয় না এবং কোনো টাকা কাটা হয় না।</span></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="js/common.js?v=20261201b"></script>
+<script src="js/counter.js?v=20261201b"></script>
+</body>
+</html>
